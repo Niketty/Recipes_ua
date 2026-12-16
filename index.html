@@ -242,7 +242,7 @@ app.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)
   else if(b.dataset.q){var qk=b.dataset.q,au=b.dataset.auto,inp=document.createElement("input");inp.type="text";inp.value=S.qty[qk]||au;inp.setAttribute("aria-label","Кількість");inp.style.cssText="width:8em;font:inherit;padding:5px 8px;border:1px solid var(--ac);border-radius:10px;background:var(--s);color:var(--ink)";
     b.replaceWith(inp);inp.focus();inp.select();var fin=function(){var v=inp.value.trim();if(v&&v!==au)S.qty[qk]=v;else delete S.qty[qk];persist();inp.onblur=null;setTimeout(route,200)};
     inp.onblur=fin;inp.onkeydown=function(ev){if(ev.key==="Enter")inp.blur();if(ev.key==="Escape"){inp.onblur=null;route()}}}
-  else if(b.dataset.copy){try{navigator.clipboard.writeText(app._txt||"");b.textContent="Скопійовано"}catch(e){b.textContent="Не вдалося скопіювати"}}
+  else if(b.dataset.copy==="1"){try{navigator.clipboard.writeText(app._txt||"");b.textContent="Скопійовано"}catch(e){b.textContent="Не вдалося скопіювати"}}
   else if(b.dataset.clr){S.bought=[];persist();route()}
   else if(b.dataset.id)location.hash=b.dataset.id;
   else if(b.dataset.m!==undefined){fm=fm===b.dataset.m?null:b.dataset.m;list()}

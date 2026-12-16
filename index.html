@@ -187,7 +187,7 @@ function uniq(k){var o=[];R.forEach(function(r){[].concat(r[k]).forEach(function
 function srcs(){var c={};R.forEach(function(r){c[r.src.name]=(c[r.src.name]||0)+1});return Object.keys(c).map(function(k){return[k,c[k]]}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0],"uk")})}
 function chips(list,cur,id){return list.map(function(v){return'<button class="f" data-'+id+'="'+esc(v)+'" aria-pressed="'+(cur===v)+'">'+esc(v)+"</button>"}).join("")}
 var HX=false;try{HX=localStorage.getItem(HINTK)==="1"}catch(e){}
-function hintHtml(){if(HX)return"";return'<section class="card" style="margin:10px 0;border-color:var(--ac)"><b>Як користуватися</b><ul style="margin:6px 0 8px;padding-left:1.2rem"><li>Натисніть на рецепт, щоб відкрити. «★ Годиться» запам\'ятовує рецепт, «＋ На тиждень» додає його до плану.</li><li>Вкладка «Тиждень», потім «Список покупок»: можна виключити страви, прибрати продукти, які вже є вдома (✕), і виправити кількість (✎). Список можна скопіювати.</li><li>Вкладка «Тарілка»: оберіть продукти з клітковини, білка та вуглеводів, і я покажу відповідні рецепти.</li><li>Вкладка «Подяка»: якщо рецепти стали в пригоді, там можна добровільно підтримати проєкт.</li></ul><button class="f" data-hx="1">Зрозуміло, сховати</button></section>'}
+function hintHtml(){if(HX)return"";return'<section class="card" style="margin:10px 0;border-color:var(--ac)"><b>Як користуватися</b><ul style="margin:6px 0 8px;padding-left:1.2rem"><li>Натисніть на рецепт, щоб відкрити. «★ Годиться» запам\'ятовує рецепт, «＋ На тиждень» додає його до плану.</li><li>Вкладка «Тиждень», потім «Список покупок»: можна виключити страви, прибрати продукти, які вже є вдома (✕), і виправити кількість (✎). Список можна скопіювати.</li><li>Вкладка «Тарілка»: оберіть продукти з клітковини, білка та вуглеводів, і я покажу відповідні рецепти.</li><li>Вкладка «Подяка»: якщо рецепти стали в пригоді, там можна добровільно підтримати проєкт.</li><li>Сайт рахує анонімну статистику відвідувань: без cookies і без імен.</li></ul><button class="f" data-hx="1">Зрозуміло, сховати</button></section>'}
 function list(){
   var T=terms(),sc={};var m=R.filter(function(r){return match(r,T)});m.sort(function(a,b){return a.ings.length-b.ings.length||a.title.localeCompare(b.title,"uk")});
   app.innerHTML=nav("")+'<h1>Рецепти</h1>'+hintHtml()+'<input type="search" id="q" placeholder="Продукти через пропуск: курка цибуля сир -гриби (мінус виключає)" value="'+esc(q)+'" aria-label="Пошук">'+'<div class="row"><select id="s" aria-label="Джерело"><option value="">Усі джерела ('+R.length+')</option>'+srcs().map(function(a){return'<option value="'+esc(a[0])+'"'+(a[0]===fs?" selected":"")+'>'+esc(a[0])+" ("+a[1]+")</option>"}).join("")+"</select></div>"+
@@ -255,4 +255,26 @@ app.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)
 app.addEventListener("change",function(e){var c=e.target;if(c.dataset&&c.dataset.chk!==undefined){var i=S.bought.indexOf(c.dataset.chk);if(c.checked&&i<0)S.bought.push(c.dataset.chk);if(!c.checked&&i>-1)S.bought.splice(i,1);persist();var l=c.closest("label"),rw=c.closest("[data-row]");rw.style.opacity=c.checked?".5":"";l.style.textDecoration=c.checked?"line-through":""}});
 app.addEventListener("keydown",function(e){var c=e.target;if(e.key==="Enter"&&c.dataset&&c.dataset.pi){var v=c.value.trim().toLowerCase();if(v&&P[c.dataset.pi].indexOf(v)<0)P[c.dataset.pi].push(v);plate()}});
 addEventListener("hashchange",function(e){var oh=((e.oldURL||"").split("#")[1]||"");sy[oh]=window.scrollY;route()});route();
-</script></body></html>
+</script><script>(function(){
+var Q=[],R=false;
+function gc(p,t){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:p,title:t||p,event:true})}else{Q.push([p,t])}}catch(e){}}
+var iv=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(iv);while(Q.length){var a=Q.shift();gc(a[0],a[1])}}},400);
+setTimeout(function(){clearInterval(iv)},20000);
+try{var d=new Date().toISOString().slice(0,10),f=localStorage.getItem("gc_first"),l=localStorage.getItem("gc_last");
+if(!f){localStorage.setItem("gc_first",d);gc("visit/new")}else if(l!==d){gc("visit/returning")}
+localStorage.setItem("gc_last",d)}catch(e){}
+var VIEWS={"":1,plate:1,week:1,shop:1,thanks:1},lastH=null;
+function hv(){var h=location.hash.slice(1);if(h===lastH)return;lastH=h;
+if(VIEWS[h]){if(h)gc("view/"+h)}else if(h.indexOf("shop/")===0){gc("view/shop-one")}else if(/^[A-Za-z0-9_-]+$/.test(h)){gc("recipe/"+h)}}
+window.addEventListener("hashchange",hv);setTimeout(hv,800);
+document.addEventListener("click",function(e){try{var t=e.target,b;
+if(b=t.closest("[data-mark]")){if(b.getAttribute("aria-pressed")==="false")gc("action/star")}
+else if(b=t.closest("button.f[data-wk]")){if(b.getAttribute("aria-pressed")==="false")gc("action/week-add")}
+else if(t.closest("[data-copy]")){gc("thanks/copy")}
+else if(t.closest('a[href*="monobank"]')){gc("thanks/jar-click")}}catch(x){}},true);
+var qt=null,q=document.getElementById("q");
+function bindQ(){q=document.getElementById("q");if(!q)return;q.addEventListener("input",function(){clearTimeout(qt);qt=setTimeout(function(){var v=(q.value||"").toLowerCase().replace(/\s+/g," ").trim();if(v.length>=2&&v.length<=60)gc("search/"+v)},2000)})}
+if(q)bindQ();else setTimeout(bindQ,1500);
+})();</script>
+<script data-goatcounter="https://niketty.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

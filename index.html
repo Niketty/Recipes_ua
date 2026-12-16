@@ -58,7 +58,7 @@ a{color:var(--ac)}
 </style></head><body><main id="app"></main>
 <script>
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button[data-copy]"):null;if(!b)return;var v=b.getAttribute("data-copy");
-function ok(){var o=b.textContent;b.textContent="Скопійовано";setTimeout(function(){b.textContent=o},1500)}
+function ok(){var o=b.getAttribute("data-o");if(!o){o=b.textContent;b.setAttribute("data-o",o)}b.textContent="Скопійовано";clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o},1500)}
 function fb(){var a=document.createElement("textarea");a.value=v;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.focus();a.select();try{document.execCommand("copy");ok()}catch(x){}document.body.removeChild(a)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(ok,fb)}else fb()});
 </script>

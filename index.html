@@ -272,9 +272,8 @@ if(b=t.closest("[data-mark]")){if(b.getAttribute("aria-pressed")==="false")gc("a
 else if(b=t.closest("button.f[data-wk]")){if(b.getAttribute("aria-pressed")==="false")gc("action/week-add")}
 else if(t.closest("[data-copy]")){gc("thanks/copy")}
 else if(t.closest('a[href*="monobank"]')){gc("thanks/jar-click")}}catch(x){}},true);
-var qt=null,q=document.getElementById("q");
-function bindQ(){q=document.getElementById("q");if(!q)return;q.addEventListener("input",function(){clearTimeout(qt);qt=setTimeout(function(){var v=(q.value||"").toLowerCase().replace(/\s+/g," ").trim();if(v.length>=2&&v.length<=60)gc("search/"+v)},2000)})}
-if(q)bindQ();else setTimeout(bindQ,1500);
+var qt=null;
+document.addEventListener("input",function(e){var q=e.target;if(!q||q.id!=="q")return;clearTimeout(qt);qt=setTimeout(function(){var v=(q.value||"").toLowerCase().replace(/\s+/g," ").trim();if(v.length>=2&&v.length<=60)gc("search/"+v)},2000)},true);
 })();</script>
 <script data-goatcounter="https://niketty.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

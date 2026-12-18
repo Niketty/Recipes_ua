@@ -137,6 +137,7 @@ function shop(id){
   if(!vis.length)h+='<p class="hint">Усі продукти прибрано або страви виключено.</p>';
   if(hid.length)h+='<details style="margin:10px 0"><summary class="hint" style="cursor:pointer">Прибрано, є вдома ('+hid.length+')</summary><div class="row">'+hid.map(function(e){return'<button class="f" data-unskip="'+esc(e.k)+'">↩ '+esc(cap(e.k))+"</button>"}).join("")+"</div></details>";
   h+='<div class="row"><button class="f" data-copy="1">Скопіювати список</button><button class="f" data-clr="1">Зняти позначки «куплено»</button></div><p class="hint">✎ — натисніть на кількість, щоб виправити (наприклад, «1 кг» замість «25 г»). ✕ — прибрати продукт, якщо він уже є вдома. До скопійованого списку потрапляє те, що залишилося, з вашими кількостями. Однакові продукти з різними назвами можуть не об’єднатися; «≈» — вага приблизна.</p>';
+  h+='<p class="hint" style="margin-top:16px">Список допоміг? Підтримати проєкт можна у вкладці <button class="back" data-nav="thanks" data-gc="thanks/from-shop" style="padding:0">«Подяка»</button>.</p>';
   app.innerHTML=h;app._txt=txt.join("\n")}
 
 /* ---------- неделя ---------- */
@@ -267,7 +268,7 @@ var VIEWS={"":1,plate:1,week:1,shop:1,thanks:1},lastH=null;
 function hv(){var h=location.hash.slice(1);if(h===lastH)return;lastH=h;
 if(VIEWS[h]){if(h)gc("view/"+h)}else if(h.indexOf("shop/")===0){gc("view/shop-one")}else if(/^[A-Za-z0-9_-]+$/.test(h)){gc("recipe/"+h)}}
 window.addEventListener("hashchange",hv);setTimeout(hv,800);
-document.addEventListener("click",function(e){try{var t=e.target,b;
+document.addEventListener("click",function(e){try{var t=e.target,b,g=t.closest("[data-gc]");if(g)gc(g.getAttribute("data-gc"));
 if(b=t.closest("[data-mark]")){if(b.getAttribute("aria-pressed")==="false")gc("action/star")}
 else if(b=t.closest("button.f[data-wk]")){if(b.getAttribute("aria-pressed")==="false")gc("action/week-add")}
 else if(t.closest("[data-copy]")){gc("thanks/copy")}

@@ -227,7 +227,8 @@ var BK="",lastView="",sy={};
 function route(){var id=location.hash.slice(1),r=ID[id];if(!r)lastView=id;else BK=lastView;
   if(id==="plate"){plate();scrollTo(0,sy[id]||0)}else if(id==="week"){week();scrollTo(0,sy[id]||0)}else if(id==="shop"||id.indexOf("shop/")===0){shop(id.slice(5)||null);scrollTo(0,sy[id]||0)}
   else if(id==="thanks"){thanks();scrollTo(0,0)}else if(r){card(r);scrollTo(0,0)}else{list();scrollTo(0,sy[""]||0)}}
-function rr(){var y=window.scrollY;route();scrollTo(0,y)}
+var ly=0,ed=false;addEventListener("scroll",function(){if(!ed)ly=window.scrollY},{passive:true});
+function rr(){var y=ed?ly:window.scrollY,h=location.hash;ed=false;route();scrollTo(0,y);var go=function(){if(location.hash===h)scrollTo(0,y)};requestAnimationFrame(go);setTimeout(go,120);setTimeout(go,450)}
 app.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
   if(b.dataset.hx){HX=true;try{localStorage.setItem(HINTK,'1')}catch(e){}list();return}
   if(b.dataset.nav!==undefined){var nv=b.dataset.nav;sy[nv]=0;if(location.hash.slice(1)===nv)route();else location.hash=nv}
@@ -243,7 +244,7 @@ app.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)
   else if(b.dataset.off){tog("off",b.dataset.off);rr()}
   else if(b.dataset.skip){if(S.skip.indexOf(b.dataset.skip)<0){S.skip.push(b.dataset.skip);persist()}rr()}
   else if(b.dataset.unskip){var ui=S.skip.indexOf(b.dataset.unskip);if(ui>-1){S.skip.splice(ui,1);persist()}rr()}
-  else if(b.dataset.q){var qk=b.dataset.q,au=b.dataset.auto,inp=document.createElement("input");inp.type="text";inp.value=S.qty[qk]||au;inp.setAttribute("aria-label","Кількість");inp.style.cssText="width:8em;font:inherit;padding:5px 8px;border:1px solid var(--ac);border-radius:10px;background:var(--s);color:var(--ink)";
+  else if(b.dataset.q){ly=window.scrollY;ed=true;var qk=b.dataset.q,au=b.dataset.auto,inp=document.createElement("input");inp.type="text";inp.value=S.qty[qk]||au;inp.setAttribute("aria-label","Кількість");inp.style.cssText="width:8em;font:inherit;padding:5px 8px;border:1px solid var(--ac);border-radius:10px;background:var(--s);color:var(--ink)";
     b.replaceWith(inp);inp.focus();inp.select();var fin=function(){var v=inp.value.trim();if(v&&v!==au)S.qty[qk]=v;else delete S.qty[qk];persist();inp.onblur=null;setTimeout(rr,200)};
     inp.onblur=fin;inp.onkeydown=function(ev){if(ev.key==="Enter")inp.blur();if(ev.key==="Escape"){inp.onblur=null;rr()}}}
   else if(b.dataset.copy==="1"){try{navigator.clipboard.writeText(app._txt||"");b.textContent="Скопійовано"}catch(e){b.textContent="Не вдалося скопіювати"}}

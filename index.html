@@ -137,7 +137,7 @@ function shop(id){
   if(!vis.length)h+='<p class="hint">Усі продукти прибрано або страви виключено.</p>';
   if(hid.length)h+='<details style="margin:10px 0"><summary class="hint" style="cursor:pointer">Прибрано, є вдома ('+hid.length+')</summary><div class="row">'+hid.map(function(e){return'<button class="f" data-unskip="'+esc(e.k)+'">↩ '+esc(cap(e.k))+"</button>"}).join("")+"</div></details>";
   h+='<div class="row"><button class="f" data-copy="1">Скопіювати список</button><button class="f" data-clr="1">Зняти позначки «куплено»</button></div><p class="hint">✎ — натисніть на кількість, щоб виправити (наприклад, «1 кг» замість «25 г»). ✕ — прибрати продукт, якщо він уже є вдома. До скопійованого списку потрапляє те, що залишилося, з вашими кількостями. Однакові продукти з різними назвами можуть не об’єднатися; «≈» — вага приблизна.</p>';
-  h+='<p class="hint" style="margin-top:16px">Список допоміг? Підтримати проєкт можна у вкладці <button class="back" data-nav="thanks" data-gc="thanks/from-shop" style="padding:0">«Подяка»</button>.</p>';
+  h+='<p class="hint" style="margin-top:16px;font-size:11px;opacity:.5">версія 2026-12-30c</p><p class="hint" style="margin-top:16px">Список допоміг? Підтримати проєкт можна у вкладці <button class="back" data-nav="thanks" data-gc="thanks/from-shop" style="padding:0">«Подяка»</button>.</p>';
   app.innerHTML=h;app._txt=txt.join("\n")}
 
 /* ---------- неделя ---------- */
@@ -228,7 +228,7 @@ function route(){var id=location.hash.slice(1),r=ID[id];if(!r)lastView=id;else B
   if(id==="plate"){plate();scrollTo(0,sy[id]||0)}else if(id==="week"){week();scrollTo(0,sy[id]||0)}else if(id==="shop"||id.indexOf("shop/")===0){shop(id.slice(5)||null);scrollTo(0,sy[id]||0)}
   else if(id==="thanks"){thanks();scrollTo(0,0)}else if(r){card(r);scrollTo(0,0)}else{list();scrollTo(0,sy[""]||0)}}
 var ly=0,ed=false;addEventListener("scroll",function(){if(!ed)ly=window.scrollY},{passive:true});
-function rr(){var y=ed?ly:window.scrollY,h=location.hash;ed=false;route();scrollTo(0,y);var go=function(){if(location.hash===h)scrollTo(0,y)};requestAnimationFrame(go);setTimeout(go,120);setTimeout(go,450)}
+function rr(){var y=ed?ly:window.scrollY,h=location.hash,ak=null,at=0;ed=false;var rs=document.querySelectorAll("[data-row]");for(var i=0;i<rs.length;i++){var rc=rs[i].getBoundingClientRect();if(rc.bottom>40){var ci=rs[i].querySelector("[data-chk]");if(ci){ak=ci.dataset.chk;at=rc.top}break}}route();var go=function(){if(location.hash!==h)return;if(ak!==null){var c=document.querySelectorAll("[data-chk]");for(var j=0;j<c.length;j++){if(c[j].dataset.chk===ak){var r2=c[j].closest("[data-row]").getBoundingClientRect();scrollBy(0,r2.top-at);return}}}scrollTo(0,y)};go();requestAnimationFrame(go);setTimeout(go,120);setTimeout(go,450);setTimeout(go,900)}
 app.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
   if(b.dataset.hx){HX=true;try{localStorage.setItem(HINTK,'1')}catch(e){}list();return}
   if(b.dataset.nav!==undefined){var nv=b.dataset.nav;sy[nv]=0;if(location.hash.slice(1)===nv)route();else location.hash=nv}
